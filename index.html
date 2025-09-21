@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Ecuacion-2do-Grado</title>
+  </head>
+  <body>
+    <div class="titulo">
+      <h2>Ecuacion de 2do Grado</h2>
+      <h3>Calculo de las raices X1 y X2</h3>
+    </div>
+    <hr />
+    <br />
+    <div class="imagen">
+      <h3><label id="ecuacion">ax² + bx + c = 0</label></h3>
+      <img src="./assets/formula1.png" alt="Foto ecuacion" />
+    </div>
+
+    <div class="cajasInput">
+      <input
+        type="text"
+        id="numA"
+        class="individualInput"
+        placeholder="Ingresa a"
+        autocomplete="off"
+      />
+      <input
+        type="text"
+        id="numB"
+        class="individualInput"
+        placeholder="Ingresa b"
+        autocomplete="off"
+      />
+      <input
+        type="text"
+        id="numC"
+        class="individualInput"
+        placeholder="Ingresa c"
+        autocomplete="off"
+      />
+    </div>
+    <br />
+    <div class="grupo-botones">
+      <button class="btn-1" onclick="calcularEcuacionDeSegundoGrado()">
+        Calcular
+      </button>
+      <button class="btn-2" onclick="limpiar()">Borrar</button>
+      <br />
+    </div>
+    <div>
+      <h3><label id="resDeter"></label></h3>
+      <h3><label id="X"></label></h3>
+      <h3><label id="X1"></label></h3>
+      <h3><label id="X2"></label></h3>
+    </div>
+    <footer>
+      <p>Contacto: fesalprogramming@gmail.com</p>
+    </footer>
+    <script>
+      function calcularEcuacionDeSegundoGrado() {
+        let a = parseInt(document.getElementById("numA").value);
+        let b = parseInt(document.getElementById("numB").value);
+        let c = parseInt(document.getElementById("numC").value);
+        let discriminante = b ** 2 - 4 * a * c;
+        document.getElementById("resDeter").textContent = discriminante;
+
+        if (discriminante < 0) {
+          return (document.getElementById("resDeter").textContent =
+            "El discriminante (b²-4ac) es negativo, es decir, no tiene solucion en el campo de los Num Reales");
+        } else if (discriminante === 0) {
+          let solucion1 = -b / (2 * a);
+          document.getElementById("resDeter").textContent =
+            "El discriminante (b²-4ac) es = 0 => X tiene una unica solucion";
+          return (document.getElementById("X").textContent =
+            "X = " + solucion1.toFixed(2));
+        } else {
+          let solucion2 = (-b + Math.sqrt(discriminante)) / (2 * a);
+          let solucion3 = (-b - Math.sqrt(discriminante)) / (2 * a);
+          document.getElementById("resDeter").textContent =
+            "El discriminante (b²-4ac) es positivo => X toma dos valores (X1 y X2)";
+          document.getElementById("X1").textContent =
+            "X1 = " + solucion2.toFixed(2);
+          document.getElementById("X2").textContent =
+            "X2 = " + solucion3.toFixed(2);
+        }
+      }
+      function limpiar() {
+        document.getElementById("numA").value = "";
+        document.getElementById("numB").value = "";
+        document.getElementById("numC").value = "";
+        document.getElementById("resDeter").textContent = "";
+        document.getElementById("X").textContent = "";
+        document.getElementById("X1").textContent = "";
+        document.getElementById("X2").textContent = "";
+      }
+    </script>
+  </body>
+</html>
