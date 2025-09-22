@@ -27,11 +27,11 @@ body {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  width: 90%; 
+  width: 90%;
   margin: 0 auto;
   gap: 18px;
 }
-#ecuacion{
+#ecuacion {
   font-size: 1.8em;
   margin-bottom: 10px;
 }
@@ -111,7 +111,10 @@ footer {
 }
 @media (max-width: 480px) {
   .imagen {
-  width: 80%; 
-  gap: 10px;
-}
+    width: 80%;
+    gap: 10px;
+  }
+  h3 {
+    font-size: 1em;
+  }
 }
