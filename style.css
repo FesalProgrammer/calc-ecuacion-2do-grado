@@ -109,3 +109,9 @@ footer {
   justify-content: center;
   margin-top: 30px;
 }
+@media (max-width: 480px) {
+  .imagen {
+  width: 80%; 
+  gap: 10px;
+}
+}
